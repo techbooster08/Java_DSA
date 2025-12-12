@@ -1,0 +1,10 @@
+div{
+    height: 100px;
+    width: 100px;
+    background-color: black;
+}
+@media (width : 490px){
+    div{
+        background-color: blueviolet;
+    }
+}
