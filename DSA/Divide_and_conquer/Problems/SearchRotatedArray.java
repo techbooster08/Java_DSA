@@ -20,7 +20,7 @@ public class SearchRotatedArray{
             if(arr[si] <= key && key <= arr[mid]){
                 return search(arr, key, si, mid -1);
             }else{
-                // case b : ley lies on right side of line 1
+                // case b : key lies on right side of line 1
                 return search(arr, key, mid+1, ei);
             }
         }else{
@@ -40,7 +40,7 @@ public class SearchRotatedArray{
 
     public static void main(String args[]){
         int arr[] = {4, 5, 6, 7, 0, 1, 2};
-        int key = 6; // output -> 5
+        int key = 6; // output -> 2
         System.out.println("key is at Index : " + search(arr, key, 0, arr.length-1));
     }
 }
