@@ -66,3 +66,59 @@ public class KnigntsTour{
         solveKnignts();
     }
 }
+
+// my soln
+public class practice{
+
+    public static void printBoard(int arr[][]){
+        System.out.println("----- Knight Tour -----");
+        for(int i = 0; i < arr.length; i++){
+            for(int j = 0; j < arr.length; j++){
+                System.out.print(arr[i][j] +" ");
+            }
+            System.out.println();
+        }
+    }
+
+    public static boolean isSafe(int[][] board, int posX, int posY){
+        int n = board.length;
+        return (posX >= 0 && posY >= 0 && posX < n && posY < n && board[posX][posY] == 0);
+           
+        
+    }
+
+    private static int movesX[] = {2, 1, -1, -2, -2, -1, 1, 2};
+    private static int movesY[] = {1, 2, 2, 1, -1, -2, -2, -1};
+
+    public static boolean knightTour(int[][] board, int posX, int posY, int currStep){
+
+        if(!isSafe(board, posX, posY)){
+            return false;
+        }
+
+        int n = board.length;
+        if(currStep == (n*n)-1){
+            board[posX][posY] = currStep;
+            return true;
+        }
+        
+       
+
+          board[posX][posY] = -1;
+
+          for(int i = 0; i < movesX.length; i++){
+
+            if(knightTour(board, posX+movesX[i], posY+movesY[i], currStep+1)){
+                board[posX][posY] = currStep;
+                return true;
+            }
+            
+          }
+          
+             
+        board[posX][posY] = 0;
+        return false;
+       
+    } 
+
+}

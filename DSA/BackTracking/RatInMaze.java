@@ -98,3 +98,43 @@ public class RatInMaze{
         solveMaze(maze, 0, 0, "");
     }
 }
+
+
+
+// geek for geek soln approach
+class Solution {
+	
+	public void findpath(int [][] maze, int stRow, int stCol, String finalPath, ArrayList<String> list) {
+		int n = maze.length;
+		
+		if (stRow >= n || stCol >= n || stRow < 0 || stCol < 0 || maze[stRow][stCol] != 1) {
+			return;
+		}
+		
+		if (stRow == n - 1 && stCol == n - 1) {
+			list.add(finalPath);
+			return;
+		}
+		
+		 maze[stRow][stCol] = 0;
+		
+		findpath(maze, stRow + 1, stCol, finalPath + "D", list); // Down
+		findpath(maze, stRow, stCol - 1, finalPath + "L", list); // Left
+		findpath(maze, stRow, stCol + 1, finalPath + "R", list); // Right
+		findpath(maze, stRow - 1, stCol, finalPath + "U", list); // Up
+		
+		maze[stRow][stCol] = 1;
+		
+	}
+	
+	public ArrayList<String> ratInMaze(int[][] maze) {
+		
+		// code here
+		ArrayList<String> list = new ArrayList<>();
+		if (maze == null || maze.length == 0 || maze[0].length == 0) {
+			return list;
+		}
+		findpath(maze, 0, 0, "", list);
+		return list;
+	}
+}

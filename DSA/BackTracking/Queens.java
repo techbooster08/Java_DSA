@@ -84,7 +84,7 @@ public class Queens{
     static int count = 0;
 
     public static void main(String args[]){
-        int n = 4;
+        int n = 10;
         char board[][] = new char[n][n];
 
         //initialize

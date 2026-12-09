@@ -1,102 +1,110 @@
 public class LinkedList{
     public static class Node{
-        int data;
-        Node next;
+         int data;
+         Node next; //reference to next node
 
-        public Node(int data){
-            this.data = data; // current node data
-            this.next = null; //reference to next node
-        }
+         public Node(int data){
+            this.data = data;
+            this.next = null;
+         }
     }
-    public static Node head; // head of linkedList
-    public static Node tail; // tail of linkedList
-    public static int size = 0; // for tracking size of linked list
 
-    //Methods in LikedList
+    public static Node head; //linked list head
+    public static Node tail; // --    --   tail
+    public static int size;
 
-    //adding Node in first position of list O(1)
-    public static void addFirst(int data){ 
-        //step 1: create a node 
+    // ----- ll methods -----
+
+    // 1. add node in start  
+    public void addFirst(int data){ // time complexity - O(1)
+
+        //Step 1 - create a new Node
         Node newNode = new Node(data);
         size++;
-
-        //if linkedList is empty
+        // if linkedList is empty
         if(head == null){
             head = tail = newNode;
             return;
         }
 
-        //step 2: newNode next = head
-        newNode.next = head; //link
-        
-        //step 3: newNode = head;
-        head = newNode; 
+        //step 2 - reference new node to curr head ; 
+        newNode.next = head;
+
+        //step 3 - make new node the head;
+        head = newNode;
     }
 
-    //adding node in last position of linked list O(1)
-    public static void addLast(int data){
-        
-        //step 1: create a new node
+    // 2. add node in end
+    public void addLast(int data){ // time complexity - O(1)
         Node newNode = new Node(data);
         size++;
-
-        //if linked list is empty
         if(head == null){
             head = tail = newNode;
             return;
         }
-
-        //step 2:currentTail next = newNode 
         tail.next = newNode;
-
-        //step 3: tail = newNode;
         tail = newNode;
-
     }
 
-    //adding node in anywhere middle of the linke list O(n)
-    public static void add(int index, int data){
-        if(index == 0){
-            addFirst(data);
+    // 3. print linked list
+    public void print(){ // time complexity - O(n)
+
+        if(head == null){
+            System.out.println("Linked List is empty");
+            return;
+        }
+        Node temp = head;
+
+        while(temp != null){
+            System.out.print(temp.data + " -> ");
+            temp = temp.next;
+        }
+        System.out.println("null");
+    }
+
+    // 4. add node in middle at given index 
+    public void add(int idx, int data){ // time complexity - O(n)
+
+        if(idx == 0){
+            addFirst(9);
             return;
         }
 
-        //step 1 : create a new node
         Node newNode = new Node(data);
         size++;
         Node temp = head;
-        int i = 0; //for tracking index
-      
-        while (i < index-1) {
+        int i = 0;
+
+        while(i < idx-1){
             temp = temp.next;
             i++;
         }
 
-        //now you are at previous
         newNode.next = temp.next;
         temp.next = newNode;
     }
 
-    //remove firstNode/head from linked list
-    public static int removeFirst(){
+    // remove first node 
+    public int removeFirst(){ // time complexity - O(1)
+
         if(size == 0){
-            System.out.println("LL is empty");
+            System.out.print("ll is empty");
             return Integer.MIN_VALUE;
         }else if(size == 1){
             int val = head.data;
             head = tail = null;
-            size--;
-            return val;
+            size = 0;
+             return val;
         }
-
         int val = head.data;
         head = head.next;
         size--;
         return val;
     }
 
-    // remove last/tail node from linkedList O(n-1)
-    public static int removeLast(){
+    // remove last node
+    public int removeLast(){ // time complexity - O(n) 
+        
         if(size == 0){
             System.out.println("ll is empty!");
             return Integer.MIN_VALUE;
@@ -107,50 +115,148 @@ public class LinkedList{
             return val;
         }
 
-        // prev = i = size-2
-        Node prev = head;
+        Node temp = head;
         for(int i = 0; i < size-2; i++){
-            prev = prev.next;
-        } 
-        int val = prev.next.data; //tail.data
-        prev.next = null;
-        tail = prev;
+            temp = temp.next;
+        }
+        int val = temp.next.data;  //temp.data
+        temp.next = null;
+        tail = temp;
         size--;
         return val;
     }
 
-    //print linked list
-    public static void print(){
-        // if head is null
-        if(head == null){
-            System.out.println("linked list is empty");
-            return;
-        }
-
-        // -- create a temp node for traversal
+    public int itrSearch(int key){ // O(n)
         Node temp = head;
-        while(temp != null) {
-            System.out.print( temp.data + " -> ");
-            temp = temp.next;
+        int i = 0;
+
+        if(size == 0){
+            System.out.print("ll is empty");
+            return -1;
         }
 
-        System.out.println("NULL");
+        while(temp != null){
+            if(temp.data == key){
+                return i;
+            }
+            temp = temp.next;
+            i++;
+        }
+
+        return -1;
     }
 
+    public int searchRecHelper(int key,int  idx, Node temp ){
+        if(size == 0){
+            return -1;
+        }else if(idx == size){
+            return -1;
+        }
+
+        if(temp.data == key){
+            return idx;
+        }
+        return searchRecHelper(key, idx+1, temp.next);
+    }
+    
+    public int searchRec(int key){
+        return searchRecHelper(key, 0, head);
+    }
+
+    public void reverse(){ //O(n)
+
+        Node prev = null;
+        Node curr = tail  = head;
+        Node next;
+
+        while(curr != null){
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        head = prev;     
+    }
+
+    public void removeNthFromEnd(int n){
+
+        int size = 0;
+        Node temp = head;
+        while(temp != null){
+            temp = temp.next;
+            size++;
+        }
+
+        Node prev = head;
+
+        for(int i = 1; i < size-n; i++){
+            prev = prev.next;
+        }
+
+        prev.next = prev.next.next;
+    }
+
+    // find mid (Slow - Fast approach)
+    public Node findMid(Node head){ //helper
+        Node slow = head;
+        Node fast = head;
+
+        while(fast != null && fast.next != null){    
+            slow = slow.next; // +2
+            fast = fast.next.next; // +2
+        }
+
+        return slow;
+    }
+
+    public boolean checkPalindrome(){
+
+        if(head == null || head.next == null){
+            return true;
+        }
+
+        // 1. find mid
+        Node midNode = findMid(head);
+
+        //2. reverse list after mid
+        Node prev = null;
+        Node curr = midNode;
+        Node next;
+
+        while(curr != null){
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        Node right = prev;
+        Node left = head;
+        
+        //3. check left half & right half
+        while(right != null){
+            if(left.data != right.data){
+                return false;
+            }
+            left = left.next;
+            right = right.next;
+        }
+
+
+        return true;
+    }
+
+    
     public static void main(String[] args) {
-        LinkedList ll = new LinkedList(); //creating linked list
-        ll.addFirst(2);
-        ll.addFirst(1);
-        ll.addLast(3);
-        ll.addLast(4); 
-        add(3, 9);
-        print(); 
-        System.out.println("Size of linked list is " + size);
-        removeFirst();
-        print();
-        System.out.println("Size of linked list is " + size);
-        removeLast();
-        print();
-        System.out.println("Size of linked list is " + size);
+      LinkedList ll = new LinkedList();
+      ll.addFirst(2);
+      ll.addFirst(1); 
+       ll.addLast(3);
+      ll.addLast(2);
+      ll.addLast(1);
+       ll.addLast(3);
+      ll.print();
+      System.out.println( "palindrome = " + ll.checkPalindrome());
     }
 }

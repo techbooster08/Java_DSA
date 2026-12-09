@@ -1,5 +1,6 @@
 public class Permutation{
 
+    // time completity O(n * n!)
     public static void findPermutation(String str, String newStr){
         //base case
         if(str.length() == 0){

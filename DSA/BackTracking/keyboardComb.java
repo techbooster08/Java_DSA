@@ -1,4 +1,4 @@
-public class KeyboardComb{
+public class keyboardComb{
     public static String keyPad[] = {"", "", "abc", "def", "ghi", "jkl", "mno" ,"pqrs", "tuv", "wxyz"}; 
     public static void printComb(String str, int idx, String solStr){
         //base case
