@@ -247,16 +247,33 @@ public class LinkedList{
         return true;
     }
 
+    // return is cycle exist in linkedList on not
+    public boolean checkCycle(){ //floyd's cycle finding algorithm
+        Node slow = head;
+        Node fast = head;
+
+        while(fast != null && fast.next != null){
+
+            slow = slow.next; //+1
+            fast = fast.next.next; //+2
+
+            if(slow == fast){
+                return  true; //cycle exist
+            }
+
+        }
+        return false; //cycle dont exist
+    }
+
     
     public static void main(String[] args) {
       LinkedList ll = new LinkedList();
-      ll.addFirst(2);
-      ll.addFirst(1); 
-       ll.addLast(3);
-      ll.addLast(2);
-      ll.addLast(1);
-       ll.addLast(3);
-      ll.print();
-      System.out.println( "palindrome = " + ll.checkPalindrome());
+      head = new Node(1);
+      head.next = new Node(2);
+      head.next.next =  new Node(3);
+      head.next.next.next = head;
+
+
+      System.out.println( "cycle exist = " + ll.checkCycle());
     }
 }
