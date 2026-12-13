@@ -32,6 +32,7 @@ public class ReorderList {
         return slow;
     }
 
+    // time - O(N) && Space O(1);
     public void reorderList(ListNode head) {
 
         // 1. find mid
