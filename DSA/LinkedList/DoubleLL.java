@@ -84,18 +84,38 @@ public class DoubleLL {
         size--;
     }
 
+    // reverse double linked List
+    public Node reverseLL() {
+
+        Node prev = null;
+        Node curr = head;
+        Node next;
+
+        while (curr != null) {
+            next = curr.next;
+            curr.next = prev;
+            curr.prev = next;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
+    }
+
     public static void main(String args[]) {
         DoubleLL ll = new DoubleLL();
 
         ll.addFirst(5);
         ll.addFirst(4);
+        ll.addFirst(3);
+        ll.addFirst(2);
+        ll.addFirst(1);
 
         ll.print();
-        ll.addLast(6);
+        head = ll.reverseLL();
         ll.print();
-        ll.removeFirst();
-        ll.print();
-        ll.removeLast();
-        ll.print();
+
+        // output :
+        // NULL <-> 1 <-> 2 <-> 3 <-> 4 <-> 5 <-> NULL
+        // NULL <-> 5 <-> 4 <-> 3 <-> 2 <-> 1 <-> NULL
     }
 }
